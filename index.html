@@ -3,81 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Om Laware | AI &amp; Data Science Student</title>
-<meta name="description" content="Portfolio of Om Laware, B.Tech AI and Data Science student building web apps, DevOps pipelines and data science projects.">
+<title>Om Laware | Player One</title>
+<meta name="description" content="Gaming-style portfolio of Om Laware, B.Tech AI and Data Science student. Web apps, DevOps and data science projects.">
 <style>
-:root{--bg:#0b1020;--card:#141b30;--text:#e8ecf5;--muted:#9aa4bd;--accent:#38d6b0;--line:#222b45}
-@media (prefers-color-scheme:light){:root{--bg:#f6f8fc;--card:#fff;--text:#142036;--muted:#5a6682;--accent:#0a8f72;--line:#dde3f0}}
+:root{--bg:#07070f;--panel:#10101e;--line:#26264a;--text:#e9e9ff;--muted:#8d8db8;--cyan:#00f0ff;--pink:#ff2bd6;--lime:#b6ff3b}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-nav b{font-size:1.1rem}
-nav a{margin-left:18px;color:var(--muted)}
-.hero{padding:70px 0 50px}
-.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 10px;line-height:1.15}
-.hero h1 span{color:var(--accent)}
-.hero p{max-width:620px;color:var(--muted);font-size:1.1rem}
-.btn{display:inline-block;margin:10px 10px 0 0;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);font-weight:600}
-.btn.fill{background:var(--accent);color:var(--bg)}
-section{padding:40px 0;border-top:1px solid var(--line)}
-h2{margin:0 0 20px;font-size:1.5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{margin:0 0 6px;font-size:1.05rem}
-.card p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
-.tags span{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
-.job{margin-bottom:14px}
-.job small{color:var(--muted)}
-footer{padding:30px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(circle at 15% 10%,rgba(255,43,214,.18),transparent 40%),
+radial-gradient(circle at 85% 30%,rgba(0,240,255,.14),transparent 40%),
+linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px,
+linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px}
+a{color:var(--cyan);text-decoration:none}
+.mono,h1,h2,h3,.tag,.btn,nav a{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+nav b{color:var(--lime);letter-spacing:2px}
+nav a{margin-left:16px;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:var(--cyan)}
+.hero{padding:60px 0 40px}
+.badge{display:inline-block;padding:4px 12px;border:1px solid var(--lime);color:var(--lime);border-radius:4px;font-size:.8rem;letter-spacing:2px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:16px 0 8px;text-shadow:0 0 18px rgba(0,240,255,.55)}
+.hero h1 span{color:var(--pink);text-shadow:0 0 18px rgba(255,43,214,.7)}
+.type{font-size:1.15rem;color:var(--cyan);min-height:1.8em}
+.type::after{content:"▋";margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{max-width:620px;color:var(--muted)}
+.btn{display:inline-block;margin:10px 10px 0 0;padding:11px 20px;border:2px solid var(--cyan);color:var(--cyan);border-radius:4px;font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:1px;transition:.2s;background:transparent;cursor:pointer}
+.btn:hover{background:var(--cyan);color:var(--bg);box-shadow:0 0 22px var(--cyan)}
+.btn.pink{border-color:var(--pink);color:var(--pink)}
+.btn.pink:hover{background:var(--pink);color:var(--bg);box-shadow:0 0 22px var(--pink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--lime);font-family:ui-monospace,Menlo,monospace}
+.stat small{color:var(--muted)}
+section{padding:46px 0}
+h2{font-size:1.5rem;margin:0 0 22px;letter-spacing:2px;text-transform:uppercase}
+h2::before{content:"> ";color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 26px rgba(0,240,255,.25)}
+.card .q{font-size:.7rem;letter-spacing:2px;color:var(--pink)}
+.card h3{margin:4px 0 8px;font-size:1.05rem}
+.card p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.tags .tag{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-size:.75rem}
+.tags.big .tag{padding:5px 14px;font-size:.85rem;color:var(--text);border-color:var(--cyan)}
+.tags.learn .tag{border-color:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:24px}
+.row>div{flex:1 1 280px}
+.row h3{color:var(--lime);font-size:.95rem;letter-spacing:2px;margin:0 0 10px}
+.ach{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:8px;padding:14px;margin-bottom:12px}
+.ach i{font-style:normal;font-size:1.6rem}
+.ach small{color:var(--muted)}
+footer{padding:34px 0 90px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
+#bot-btn{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;border:2px solid var(--pink);background:var(--panel);color:var(--pink);font-size:1.6rem;cursor:pointer;box-shadow:0 0 20px rgba(255,43,214,.55)}
+#bot{position:fixed;right:18px;bottom:88px;z-index:20;width:min(360px,calc(100vw - 36px));height:min(480px,70vh);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--pink);border-radius:12px;box-shadow:0 0 30px rgba(255,43,214,.35);overflow:hidden}
+#bot.open{display:flex}
+#bot header{padding:12px 14px;border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;color:var(--pink);font-size:.9rem}
+#bot header small{display:block;color:var(--muted);font-size:.7rem}
+#log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 12px;border-radius:10px;font-size:.88rem;white-space:pre-line}
+.m.b{background:#1a1a33;align-self:flex-start}
+.m.u{background:var(--cyan);color:var(--bg);align-self:flex-end}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#chips button{background:transparent;border:1px solid var(--cyan);color:var(--cyan);border-radius:99px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+#bot form{display:flex;border-top:1px solid var(--line)}
+#bot input{flex:1;background:transparent;border:0;color:var(--text);padding:12px;font-size:.9rem;outline:none}
+#bot form button{background:var(--pink);border:0;color:var(--bg);padding:0 16px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><b>Om Laware</b><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<nav><b>OM.EXE</b><div><a href="#quests">Quests</a><a href="#loadout">Loadout</a><a href="#log-missions">Missions</a><a href="#party">Contact</a></div></nav>
 
 <header class="hero">
-<h1>Hi, I’m <span>Om Laware</span>.</h1>
-<p>B.Tech student in AI and Data Science at Sanjivani University. I build web apps, DevOps pipelines and data science projects, and I enjoy teaching tech in simple words.</p>
-<a class="btn fill" href="#projects">See my projects</a>
-<a class="btn" href="https://github.com/omlaware07-code">GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/om-laware-7862ba374">LinkedIn</a>
+<span class="badge">PLAYER ONE · ONLINE</span>
+<h1>Om <span>Laware</span></h1>
+<div class="type" id="type"></div>
+<p>B.Tech student in AI and Data Science at Sanjivani University. I build web apps, DevOps pipelines and data science projects, and I love teaching tech in simple words.</p>
+<a class="btn" href="#quests">Start quests</a>
+<a class="btn pink" href="https://github.com/omlaware07-code">GitHub</a>
+<a class="btn pink" href="https://www.linkedin.com/in/om-laware-7862ba374">LinkedIn</a>
+<div class="stats">
+<div class="stat"><b>6</b><small>Quests shown</small></div>
+<div class="stat"><b>92/100</b><small>RabTech score</small></div>
+<div class="stat"><b>2029</b><small>B.Tech graduation</small></div>
+<div class="stat"><b>2</b><small>Internships</small></div>
+</div>
 </header>
 
-<section id="projects">
-<h2>Projects</h2>
+<section id="quests">
+<h2>Quests</h2>
 <div class="grid">
-<div class="card"><h3>YatriFlow</h3><p>Crowd-aware travel platform that suggests calmer nearby destinations. Built for Smart India Hackathon 2026 with Team Rajmudra.</p><div class="tags"><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div><a href="https://github.com/omlaware07-code/yatrifliow">View code →</a></div>
-<div class="card"><h3>Student Academic DevOps</h3><p>Academic management REST API with validation and tests, packaged with Docker, Jenkins and Kubernetes.</p><div class="tags"><span>Python</span><span>Flask</span><span>pytest</span><span>Docker</span><span>Jenkins</span></div><a href="https://github.com/omlaware07-code/student-academic-devops">View code →</a></div>
-<div class="card"><h3>Automotive Pricing Feature Engineering</h3><p>Feature engineering and analysis on automotive pricing data.</p><div class="tags"><span>Python</span><span>pandas</span></div><a href="https://github.com/omlaware07-code/automotive-pricing-feature-engineering">View code →</a></div>
-<div class="card"><h3>Vehicle Sales Forecasting</h3><p>Time series forecasting of vehicle sales.</p><div class="tags"><span>Python</span><span>Time series</span></div><a href="https://github.com/omlaware07-code/vehicle-sales-forecasting">View code →</a></div>
-<div class="card"><h3>Automotive EDA Analysis</h3><p>Exploratory data analysis of automotive data.</p><div class="tags"><span>Python</span><span>EDA</span></div><a href="https://github.com/omlaware07-code/automotive-eda-analysis">View code →</a></div>
-<div class="card"><h3>Logistics Automation ML</h3><p>Machine learning for logistics automation and supply chain optimization.</p><div class="tags"><span>Machine learning</span></div><a href="https://github.com/omlaware07-code/Logistics-Automation-ML">View code →</a></div>
+<div class="card"><div class="q">QUEST · TEAM RAJMUDRA</div><h3>YatriFlow</h3><p>Crowd-aware travel platform that suggests calmer nearby destinations. Built for Smart India Hackathon 2026.</p><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span></div><a href="https://github.com/omlaware07-code/yatrifliow">View code →</a></div>
+<div class="card"><div class="q">QUEST · DEVOPS</div><h3>Student Academic DevOps</h3><p>Academic management REST API with validation and tests, packaged with Docker, Jenkins and Kubernetes.</p><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">pytest</span><span class="tag">Docker</span><span class="tag">Jenkins</span></div><a href="https://github.com/omlaware07-code/student-academic-devops">View code →</a></div>
+<div class="card"><div class="q">QUEST · DATA</div><h3>Automotive Pricing Feature Engineering</h3><p>Feature engineering and analysis on automotive pricing data.</p><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span></div><a href="https://github.com/omlaware07-code/automotive-pricing-feature-engineering">View code →</a></div>
+<div class="card"><div class="q">QUEST · DATA</div><h3>Vehicle Sales Forecasting</h3><p>Time series forecasting of vehicle sales.</p><div class="tags"><span class="tag">Python</span><span class="tag">Time series</span></div><a href="https://github.com/omlaware07-code/vehicle-sales-forecasting">View code →</a></div>
+<div class="card"><div class="q">QUEST · DATA</div><h3>Automotive EDA Analysis</h3><p>Exploratory data analysis of automotive data.</p><div class="tags"><span class="tag">Python</span><span class="tag">EDA</span></div><a href="https://github.com/omlaware07-code/automotive-eda-analysis">View code →</a></div>
+<div class="card"><div class="q">QUEST · ML</div><h3>Logistics Automation ML</h3><p>Machine learning for logistics automation and supply chain optimization.</p><div class="tags"><span class="tag">Machine learning</span></div><a href="https://github.com/omlaware07-code/Logistics-Automation-ML">View code →</a></div>
 </div>
 </section>
 
-<section id="skills">
-<h2>Skills</h2>
-<div class="tags">
-<span>Python</span><span>SQL</span><span>Java</span><span>C++</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Flask</span><span>REST APIs</span><span>PostgreSQL</span><span>Supabase</span><span>Git</span><span>GitHub</span><span>Docker</span><span>Jenkins</span><span>Kubernetes</span><span>pytest</span>
+<section id="loadout">
+<h2>Loadout</h2>
+<div class="row">
+<div><h3>MAIN WEAPONS</h3><div class="tags big"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Flask</span></div></div>
+<div><h3>GEAR</h3><div class="tags big"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Kubernetes</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">pytest</span></div></div>
+<div><h3>LEARNING NOW</h3><div class="tags big learn"><span class="tag">Java</span><span class="tag">C++</span></div></div>
 </div>
 </section>
 
-<section id="experience">
-<h2>Experience and achievements</h2>
-<div class="job"><b>Web Developer Intern, RabTech Academy</b><br><small>Sep–Oct 2026</small><br>Built responsive interfaces and REST API features, and deployed a capstone project. Scored 92/100 (Grade A+).</div>
-<div class="job"><b>Automotive Data Science Analyst Intern, YuvaIntern</b><br>Feature engineering and analysis on automotive datasets.</div>
-<div class="job"><b>Achievements</b><br>SIH 2026: qualified in the internal hackathon with Team Rajmudra. AI-EXTREME 2026: presented SankatSetu AI.</div>
+<section id="log-missions">
+<h2>Missions and achievements</h2>
+<div class="ach"><i>🏆</i><div><b>SIH 2026</b><br><small>Qualified in the internal hackathon with Team Rajmudra (YatriFlow)</small></div></div>
+<div class="ach"><i>🤖</i><div><b>AI-EXTREME 2026</b><br><small>Presented SankatSetu AI</small></div></div>
+<div class="ach"><i>💼</i><div><b>Web Developer Intern, RabTech Academy</b><br><small>Sep–Oct 2026 · Responsive interfaces, REST API features, deployed capstone · Score 92/100 (A+)</small></div></div>
+<div class="ach"><i>📊</i><div><b>Automotive Data Science Analyst Intern, YuvaIntern</b><br><small>Feature engineering and analysis on automotive datasets</small></div></div>
 </section>
 
-<section id="contact">
-<h2>Contact</h2>
-<p>Want to work together or just say hi? Email me at <a href="mailto:omlaware07@gmail.com">omlaware07@gmail.com</a>.</p>
+<section id="party">
+<h2>Join my party</h2>
+<p>Want to team up, hire me or just say hi?</p>
+<a class="btn" href="mailto:omlaware07@gmail.com">Send a message</a>
+<a class="btn pink" href="https://www.linkedin.com/in/om-laware-7862ba374">Connect on LinkedIn</a>
 </section>
 </div>
-<footer>© <span id="y"></span> Om Laware</footer>
-<script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+<footer>© <span id="y"></span> Om Laware · Press the 🤖 button to chat with my assistant</footer>
+
+<button id="bot-btn" aria-label="Open assistant">🤖</button>
+<div id="bot" role="dialog" aria-label="Om's assistant">
+<header>OM-BOT<small>Simple rule-based assistant, not a real AI</small></header>
+<div id="log"></div>
+<div id="chips"></div>
+<form id="f"><input id="q" placeholder="Ask about Om…" autocomplete="off"><button type="submit">Send</button></form>
+</div>
+
+<script>
+var A={
+about:"Om Laware is a B.Tech student in AI and Data Science at Sanjivani University (2025–2029). He builds web apps, DevOps pipelines and data science projects.",
+projects:"Quests:\n• YatriFlow – crowd-aware travel platform (SIH 2026)\n• Student Academic DevOps – Flask API with Docker, Jenkins, Kubernetes\n• Automotive Pricing Feature Engineering\n• Vehicle Sales Forecasting\n• Automotive EDA Analysis\n• Logistics Automation ML",
+skills:"Main: Python, SQL, JavaScript, TypeScript, React, Flask.\nGear: Git, Docker, Jenkins, Kubernetes, PostgreSQL, Supabase, pytest.\nLearning now: Java and C++.",
+experience:"• Web Developer Intern, RabTech Academy (Sep–Oct 2026), scored 92/100 (A+).\n• Automotive Data Science Analyst Intern, YuvaIntern.\n• SIH 2026 internal hackathon qualifier; presented SankatSetu AI at AI-EXTREME 2026.",
+contact:"Email: omlaware07@gmail.com\nLinkedIn: linkedin.com/in/om-laware-7862ba374\nGitHub: github.com/omlaware07-code",
+hi:"Hi! I’m Om’s assistant. Ask me about his projects, skills, experience or how to contact him.",
+none:"I don’t know that one yet. Try asking about projects, skills, experience or contact."
+};
+var K=[["hi",/\b(hi|hello|hey|namaste)\b/],["contact",/contact|email|mail|reach|linkedin|hire/],["projects",/project|quest|built|build|work|code|github/],["skills",/skill|tech|stack|language|python|java|react|tool/],["experience",/experience|intern|job|achiev|hackathon|sih|award/],["about",/who|about|om\b|laware|study|college|student/]];
+function answer(t){t=t.toLowerCase();for(var i=0;i<K.length;i++){if(K[i][1].test(t))return A[K[i][0]]}return A.none}
+var log=document.getElementById("log"),chips=document.getElementById("chips"),box=document.getElementById("bot");
+function say(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(t){say(t,"u");say(answer(t),"b")}
+["Who is Om?","Projects","Skills","Experience","Contact"].forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=function(){ask(l)};chips.appendChild(b)});
+document.getElementById("bot-btn").onclick=function(){box.classList.toggle("open");if(!log.children.length)say(A.hi,"b")};
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("q");if(i.value.trim()){ask(i.value.trim());i.value=""}};
+var words=["AI & Data Science student","Web app builder","DevOps explorer","Teaching tech in simple words"],wi=0,ci=0,del=false,el=document.getElementById("type");
+function tick(){var w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);var s=del?35:70;if(!del&&ci===w.length){del=true;s=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;s=300}setTimeout(tick,s)}
+tick();
+document.getElementById("y").textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
