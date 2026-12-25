@@ -3,146 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Om Laware | Player One</title>
-<meta name="description" content="Gaming-style portfolio of Om Laware, B.Tech AI and Data Science student. Web apps, DevOps and data science projects.">
+<title>Om Laware | AI &amp; Data Science Student</title>
+<meta name="description" content="Om Laware is a B.Tech AI and Data Science student building web apps, data science projects and DevOps pipelines. View projects, experience and contact details.">
+<meta property="og:title" content="Om Laware | AI and Data Science Student">
+<meta property="og:description" content="Projects, experience and contact details of Om Laware, B.Tech AI and Data Science student.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0f0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233ddc97'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2304130c'%3EO%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#070b0a;--panel:#0e1513;--line:#1f2a27;--text:#eef3f0;--muted:#8a9a94;--cyan:#3ddc97;--pink:#9aa5b8;--lime:#ffc857}
+:root{--bg:#0a0f0e;--surface:#111917;--line:#1f2d29;--text:#e9f0ed;--muted:#93a39d;--accent:#3ddc97;--ink:#04130c;--rgb:61,220,151;--glow:.10}
+@media (prefers-color-scheme:light){:root{--bg:#f7faf8;--surface:#ffffff;--line:#dfe8e3;--text:#0f1a16;--muted:#566860;--accent:#0f9f6a;--ink:#ffffff;--rgb:15,159,106;--glow:.07}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-3;background:
-linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px,
-linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/40px 40px}
-body::after{content:"";position:fixed;inset:-20%;z-index:-2;background:
-radial-gradient(circle at 25% 30%,rgba(61,220,151,.13),transparent 35%),
-radial-gradient(circle at 75% 65%,rgba(255,200,87,.09),transparent 35%);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(5%,4%) scale(1.1)}}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-a{color:var(--cyan);text-decoration:none}
-.mono,h1,h2,h3,.tag,.btn,nav a{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
-nav b{color:var(--lime);letter-spacing:2px}
-nav a{margin-left:16px;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
-nav a:hover{color:var(--cyan)}
-.hero{padding:60px 0 40px}
-.badge{display:inline-block;padding:4px 12px;border:1px solid var(--lime);color:var(--lime);border-radius:4px;font-size:.8rem;letter-spacing:2px}
-.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:16px 0 8px;text-shadow:0 0 18px rgba(61,220,151,.45)}
-.hero h1 span{color:var(--cyan);text-shadow:0 0 18px rgba(61,220,151,.5)}
-.type{font-size:1.15rem;color:var(--cyan);min-height:1.8em}
-.type::after{content:"▋";margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.hero p{max-width:620px;color:var(--muted)}
-.btn{display:inline-block;margin:10px 10px 0 0;padding:11px 20px;border:2px solid var(--cyan);color:var(--cyan);border-radius:4px;font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:1px;transition:.2s;background:transparent;cursor:pointer}
-.btn:hover{background:var(--cyan);color:var(--bg);box-shadow:0 0 22px var(--cyan)}
-.btn.pink{border-color:var(--pink);color:var(--pink)}
-.btn.pink:hover{background:var(--pink);color:var(--bg);box-shadow:0 0 22px var(--pink)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
-.stat b{display:block;font-size:1.5rem;color:var(--lime);font-family:ui-monospace,Menlo,monospace}
-.stat small{color:var(--muted)}
-section{padding:46px 0}
-h2{font-size:1.5rem;margin:0 0 22px;letter-spacing:2px;text-transform:uppercase}
-h2::before{content:"> ";color:var(--lime)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 20% 15%,rgba(var(--rgb),var(--glow)),transparent 38%),radial-gradient(circle at 85% 70%,rgba(255,200,87,calc(var(--glow) * .6)),transparent 38%);animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.08)}}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;flex-wrap:wrap}
+nav b{font-size:1.05rem;letter-spacing:.2px}
+nav div a{margin-left:20px;color:var(--muted);font-size:.92rem}
+nav div a:hover{color:var(--text);text-decoration:none}
+.hero{padding:84px 0 56px}
+.status{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:.85rem}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(var(--rgb),.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(var(--rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--rgb),0)}}
+h1{font-size:clamp(2.4rem,6.5vw,4rem);line-height:1.08;letter-spacing:-1.5px;margin:22px 0 14px}
+h1 span{color:var(--accent)}
+.lead{max-width:640px;font-size:1.15rem;color:var(--muted);margin:0 0 26px}
+.btn{display:inline-block;margin:0 10px 10px 0;padding:11px 22px;border-radius:9px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--surface);transition:.2s}
+.btn:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:38px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.fact b{display:block;font-size:.98rem}
+.fact small{color:var(--muted)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 26px rgba(61,220,151,.22)}
-.card .q{font-size:.7rem;letter-spacing:2px;color:var(--muted)}
-.card h3{margin:4px 0 8px;font-size:1.05rem}
-.card p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
-.tags .tag{display:inline-block;margin:0 6px 6px 0;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-size:.75rem}
-.tags.big .tag{padding:5px 14px;font-size:.85rem;color:var(--text);border-color:var(--cyan)}
-.tags.learn .tag{border-color:var(--pink)}
-.row{display:flex;flex-wrap:wrap;gap:24px}
-.row>div{flex:1 1 280px}
-.row h3{color:var(--lime);font-size:.95rem;letter-spacing:2px;margin:0 0 10px}
-.ach{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:8px;padding:14px;margin-bottom:12px}
-.ach i{font-style:normal;font-size:1.6rem}
-.ach small{color:var(--muted)}
-.links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.live{padding:3px 12px;border:1px solid var(--lime);color:var(--lime);border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;font-weight:700}
-.live:hover{background:var(--lime);color:var(--bg)}
-footer{padding:34px 0 90px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
-#bot-btn{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;border:2px solid var(--pink);background:var(--panel);color:var(--pink);font-size:1.6rem;cursor:pointer;box-shadow:0 0 20px rgba(154,165,184,.35)}
-#bot{position:fixed;right:18px;bottom:88px;z-index:20;width:min(360px,calc(100vw - 36px));height:min(480px,70vh);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--pink);border-radius:12px;box-shadow:0 0 30px rgba(154,165,184,.25);overflow:hidden}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(var(--rgb),.6);box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.card .q{font-size:.72rem;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase}
+.card h3{margin:6px 0 8px;font-size:1.12rem}
+.card p{margin:0 0 14px;color:var(--muted);font-size:.94rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:2px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-size:.78rem}
+.card .tags{margin-bottom:16px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{padding:6px 14px;border-radius:8px;border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--text)}
+.links a:hover{border-color:var(--accent);text-decoration:none}
+.links a.live{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.note{color:var(--muted);font-size:.82rem;margin-top:18px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.job{position:relative;margin-bottom:30px}
+.job::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.job h3{margin:0;font-size:1.05rem}
+.job .meta{color:var(--muted);font-size:.88rem;margin:2px 0 8px}
+.job ul{margin:0;padding-left:18px;color:var(--muted)}
+.job li{margin-bottom:3px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.skill h3{margin:0 0 12px;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.skill .tag{color:var(--text)}
+.contact{text-align:center}
+.contact .lead{margin-left:auto;margin-right:auto}
+footer{padding:30px 0 90px;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.86rem}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+#bot-btn{position:fixed;right:18px;bottom:18px;z-index:20;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.4rem;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+#bot-btn:hover{border-color:var(--accent)}
+#bot{position:fixed;right:18px;bottom:84px;z-index:20;width:min(350px,calc(100vw - 36px));height:min(460px,70vh);display:none;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
 #bot.open{display:flex}
-#bot header{padding:12px 14px;border-bottom:1px solid var(--line);font-family:ui-monospace,Menlo,monospace;color:var(--pink);font-size:.9rem}
-#bot header small{display:block;color:var(--muted);font-size:.7rem}
+#bot header{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:.92rem}
+#bot header small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
 #log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:85%;padding:8px 12px;border-radius:10px;font-size:.88rem;white-space:pre-line}
-.m.b{background:#17201d;align-self:flex-start}
-.m.u{background:var(--cyan);color:var(--bg);align-self:flex-end}
+.m{max-width:86%;padding:8px 12px;border-radius:12px;font-size:.88rem;white-space:pre-line}
+.m.b{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.m.u{background:var(--accent);color:var(--ink);align-self:flex-end}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
-#chips button{background:transparent;border:1px solid var(--cyan);color:var(--cyan);border-radius:99px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+#chips button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:3px 11px;font-size:.76rem;cursor:pointer}
+#chips button:hover{border-color:var(--accent)}
 #bot form{display:flex;border-top:1px solid var(--line)}
-#bot input{flex:1;background:transparent;border:0;color:var(--text);padding:12px;font-size:.9rem;outline:none}
-#bot form button{background:var(--pink);border:0;color:var(--bg);padding:0 16px;font-weight:700;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#bot input{flex:1;background:transparent;border:0;color:var(--text);padding:12px 14px;font-size:.9rem;outline:none}
+#bot form button{background:var(--accent);border:0;color:var(--ink);padding:0 16px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<div class="wrap">
-<nav><b>OM.EXE</b><div><a href="#quests">Quests</a><a href="#loadout">Loadout</a><a href="#log-missions">Missions</a><a href="#party">Contact</a></div></nav>
 
-<header class="hero">
-<span class="badge">PLAYER ONE · ONLINE</span>
-<h1>Om <span>Laware</span></h1>
-<div class="type" id="type"></div>
-<p>B.Tech student in AI and Data Science at Sanjivani University. I build web apps, DevOps pipelines and data science projects, and I love teaching tech in simple words.</p>
-<a class="btn" href="#quests">Start quests</a>
-<a class="btn pink" href="https://github.com/omlaware07-code">GitHub</a>
-<a class="btn pink" href="https://www.linkedin.com/in/om-laware-7862ba374">LinkedIn</a>
-<div class="stats">
-<div class="stat"><b id="count">6</b><small>Quests shown</small></div>
-<div class="stat"><b>92/100</b><small>RabTech score</small></div>
-<div class="stat"><b>2029</b><small>B.Tech graduation</small></div>
-<div class="stat"><b>2</b><small>Internships</small></div>
+<header class="top"><div class="wrap"><nav>
+<b>Om Laware</b>
+<div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<span class="status"><i></i>Open to internship opportunities</span>
+<h1>Hi, I’m <span>Om Laware</span>.<br>I build with data and code.</h1>
+<p class="lead">B.Tech student in AI and Data Science. I create web apps, data science projects and DevOps pipelines, and I enjoy explaining tech in simple words.</p>
+<a class="btn primary" href="#projects">View my projects</a>
+<a class="btn" href="Om-Laware-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+<a class="btn" href="https://github.com/omlaware07-code">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/om-laware-7862ba374">LinkedIn</a>
+<div class="facts">
+<div class="fact"><b>B.Tech, AI and Data Science</b><small>Sanjivani University · 2025–2029</small></div>
+<div class="fact"><b>2 internships</b><small>Web development, data science</small></div>
+<div class="fact"><b>SIH 2026</b><small>Internal hackathon qualifier</small></div>
 </div>
-</header>
+</div>
 
-<section id="quests">
-<h2>Quests</h2>
+<section id="projects" class="reveal">
+<h2>Projects</h2>
+<p class="sub">Selected work, updated automatically from my GitHub.</p>
 <div class="grid" id="grid"></div>
-<p class="mono" style="color:var(--muted);font-size:.8rem;margin-top:16px">Auto-updated from my GitHub. New public repositories appear here by themselves.</p>
+<p class="note">New public repositories appear here by themselves.</p>
 </section>
 
-<section id="loadout">
-<h2>Loadout</h2>
-<div class="row">
-<div><h3>MAIN WEAPONS</h3><div class="tags big"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Flask</span></div></div>
-<div><h3>GEAR</h3><div class="tags big"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Kubernetes</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">pytest</span></div></div>
-<div><h3>LEARNING NOW</h3><div class="tags big learn"><span class="tag">Java</span><span class="tag">C++</span></div></div>
+<section id="experience" class="reveal">
+<h2>Experience</h2>
+<p class="sub">Internships and achievements.</p>
+<div class="tl">
+<div class="job"><h3>Web Developer Intern · RabTech Academy</h3><div class="meta">Sep 2026 – Oct 2026 · Remote</div><ul><li>Built responsive interfaces, JavaScript DOM interactions and REST API client features.</li><li>Completed a capstone project with live deployment.</li><li>Evaluation score 92/100 (Grade A+) and a letter of recommendation.</li></ul></div>
+<div class="job"><h3>Automotive Data Science Analyst Intern · YuvaIntern</h3><div class="meta">2026</div><ul><li>Feature engineering and analysis on automotive datasets.</li></ul></div>
+<div class="job"><h3>Smart India Hackathon 2026 · Team Rajmudra</h3><div class="meta">Achievement</div><ul><li>Qualified in the internal hackathon with YatriFlow.</li></ul></div>
+<div class="job"><h3>AI-EXTREME 2026</h3><div class="meta">Achievement</div><ul><li>Presented SankatSetu AI, a disaster reporting and triage prototype.</li></ul></div>
 </div>
 </section>
 
-<section id="log-missions">
-<h2>Missions and achievements</h2>
-<div class="ach"><i>🏆</i><div><b>SIH 2026</b><br><small>Qualified in the internal hackathon with Team Rajmudra (YatriFlow)</small></div></div>
-<div class="ach"><i>🤖</i><div><b>AI-EXTREME 2026</b><br><small>Presented SankatSetu AI</small></div></div>
-<div class="ach"><i>💼</i><div><b>Web Developer Intern, RabTech Academy</b><br><small>Sep–Oct 2026 · Responsive interfaces, REST API features, deployed capstone · Score 92/100 (A+)</small></div></div>
-<div class="ach"><i>📊</i><div><b>Automotive Data Science Analyst Intern, YuvaIntern</b><br><small>Feature engineering and analysis on automotive datasets</small></div></div>
-</section>
-
-<section id="party">
-<h2>Join my party</h2>
-<p>Want to team up, hire me or just say hi?</p>
-<a class="btn" href="mailto:omlaware07@gmail.com">Send a message</a>
-<a class="btn pink" href="https://www.linkedin.com/in/om-laware-7862ba374">Connect on LinkedIn</a>
-</section>
+<section id="education" class="reveal">
+<h2>Education</h2>
+<p class="sub">Academic background.</p>
+<div class="tl">
+<div class="job"><h3>B.Tech in Artificial Intelligence and Data Science · Sanjivani University</h3><div class="meta">2025 – 2029 (Expected) · Kopargaon, Maharashtra</div><ul><li>First-year CGPA: 7.23 / 10</li><li>Class XII (HSC): 75.55%</li><li>Class X (SSC): 80.80%</li></ul></div>
 </div>
-<footer>© <span id="y"></span> Om Laware · Press the 🤖 button to chat with my assistant</footer>
+</section>
 
-<button id="bot-btn" aria-label="Open assistant">🤖</button>
-<div id="bot" role="dialog" aria-label="Om's assistant">
-<header>OM-BOT<small>Simple rule-based assistant, not a real AI</small></header>
+<section id="skills" class="reveal">
+<h2>Skills</h2>
+<p class="sub">Tools I use to build and ship.</p>
+<div class="skills">
+<div class="skill"><h3>Languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">C++ (learning)</span></div></div>
+<div class="skill"><h3>Web and data</h3><div class="tags"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">Supabase</span><span class="tag">HTML and CSS</span></div></div>
+<div class="skill"><h3>DevOps and tools</h3><div class="tags"><span class="tag">Git and GitHub</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Kubernetes</span><span class="tag">pytest</span><span class="tag">Cloudflare</span></div></div>
+</div>
+</section>
+
+<section id="contact" class="contact reveal">
+<h2>Let’s work together</h2>
+<p class="lead">I’m looking for internships and opportunities to learn and build. Reach out and I’ll reply soon.</p>
+<a class="btn primary" href="mailto:omlaware07@gmail.com">Email me</a>
+<a class="btn" href="Om-Laware-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+<a class="btn" href="https://www.linkedin.com/in/om-laware-7862ba374">LinkedIn</a>
+<a class="btn" href="https://github.com/omlaware07-code">GitHub</a>
+</section>
+</main>
+<footer>© <span id="y"></span> Om Laware · Kopargaon, Maharashtra, India</footer>
+
+<button id="bot-btn" aria-label="Quick answers about Om">💬</button>
+<div id="bot" role="dialog" aria-label="Quick answers">
+<header>Quick answers<small>Automated replies about Om</small></header>
 <div id="log"></div>
 <div id="chips"></div>
 <form id="f"><input id="q" placeholder="Ask about Om…" autocomplete="off"><button type="submit">Send</button></form>
 </div>
 
 <script>
-
 var USER="omlaware07-code";
 var HIDE=["omlaware07-code","omlaware07-code.github.io","git-hands-on","desktop-tutorial"];
 var F={
@@ -154,72 +185,77 @@ var F={
 "logistics-automation-ml":{t:"Logistics Automation ML",d:"Machine learning for logistics automation and supply chain optimization.",g:["Machine learning"]}
 };
 F["yatrifliow"]=F["yatriflow"];
-var ORDER=["yatriflow","yatrifliow","student-academic-devops","automotive-pricing-feature-engineering","vehicle-sales-forecasting","automotive-eda-analysis","logistics-automation-ml"];
+F["campusbus"]={t:"CampusBus",d:"College bus tracking platform with Admin, Driver and Student interfaces for bus and stop selection and fleet management. Deployed on Cloudflare Workers with D1 storage.",g:["React","TypeScript","Cloudflare Workers","D1"]};
+F["sankatsetu-ai"]={t:"SankatSetu AI",d:"Disaster reporting and triage prototype with incident reporting, verification, priority scoring and status tracking, demonstrated with simulated incidents.",g:["Prototype","Triage","Simulation"]};
+var EXTRA=[
+{name:"campusbus",language:"Web app",html_url:"",homepage:"https://sanjivani-campusbus.omlaware07.workers.dev/"},
+{name:"sankatsetu-ai",language:"Prototype",html_url:"",homepage:"https://sankatsetu-ai.berryrobin.chatgpt.site/"}
+];
+var ORDER=["yatriflow","yatrifliow","campusbus","student-academic-devops","sankatsetu-ai","automotive-pricing-feature-engineering","vehicle-sales-forecasting","automotive-eda-analysis","logistics-automation-ml"];
 var grid=document.getElementById("grid");
 function liveUrl(r){if(r.homepage&&/^https?:\/\//i.test(r.homepage))return r.homepage;if(r.has_pages)return "https://"+USER+".github.io/"+r.name+"/";return ""}
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function card(r){
  var f=F[r.name.toLowerCase()]||{};
  var c=mk("div","card");
- c.appendChild(mk("div","q","QUEST · "+(r.language||"CODE").toUpperCase()));
+ c.appendChild(mk("div","q mono",r.language||"Project"));
  c.appendChild(mk("h3","",f.t||r.name.replace(/[-_]+/g," ")));
  c.appendChild(mk("p","",f.d||r.description||("A "+(r.language||"coding")+" project.")));
  var tg=mk("div","tags");(f.g||(r.topics&&r.topics.length?r.topics:[r.language||"Code"])).slice(0,5).forEach(function(x){tg.appendChild(mk("span","tag",x))});
  c.appendChild(tg);
  var l=mk("div","links");
- var a=mk("a","","View code →");a.href=r.html_url;l.appendChild(a);
- var u=liveUrl(r);if(u){var v=mk("a","live","▶ LIVE DEMO");v.href=u;l.appendChild(v)}
+ var u=liveUrl(r);if(u){var v=mk("a","live","Live demo ↗");v.href=u;l.appendChild(v)}
+ if(r.html_url){var a=mk("a","","View code");a.href=r.html_url;l.appendChild(a)}
  c.appendChild(l);return c}
-function render(list){
- grid.textContent="";
- list.forEach(function(r){grid.appendChild(card(r))});
- document.getElementById("count").textContent=list.length}
+function render(list){grid.textContent="";list.forEach(function(r){grid.appendChild(card(r))})}
 function rank(r){var i=ORDER.indexOf(r.name.toLowerCase());return i<0?100:i}
 function pick(all){
- return all.filter(function(r){return !r.fork&&!r.archived&&HIDE.indexOf(r.name.toLowerCase())<0&&HIDE.indexOf(r.name)<0})
+ return all.filter(function(r){return !r.fork&&!r.archived&&HIDE.indexOf(r.name.toLowerCase())<0}).concat(EXTRA.filter(function(x){return !all.some(function(r){return r.name.toLowerCase()===x.name})}))
   .sort(function(a,b){return rank(a)-rank(b)||(b.pushed_at||"").localeCompare(a.pushed_at||"")})}
 var base="https://github.com/"+USER+"/";
-render(["yatrifliow","student-academic-devops","automotive-pricing-feature-engineering","vehicle-sales-forecasting","automotive-eda-analysis","Logistics-Automation-ML"].map(function(n){return{name:n,html_url:base+n}}));
-var KEY="repos-v1";
-try{var c=JSON.parse(sessionStorage.getItem(KEY)||"null");if(c&&Date.now()-c.t<600000)render(pick(c.d))}catch(e){}
+render(pick(["yatrifliow","student-academic-devops","automotive-pricing-feature-engineering","vehicle-sales-forecasting","automotive-eda-analysis","Logistics-Automation-ML"].map(function(n){return{name:n,html_url:base+n}})));
+var KEY="repos-v2";
+try{var cc=JSON.parse(sessionStorage.getItem(KEY)||"null");if(cc&&Date.now()-cc.t<600000)render(pick(cc.d))}catch(e){}
 fetch("https://api.github.com/users/"+USER+"/repos?per_page=100&sort=pushed").then(function(r){if(!r.ok)throw new Error("api");return r.json()}).then(function(d){
  try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:d}))}catch(e){}
  var p=pick(d);if(p.length)render(p)}).catch(function(){});
+
 var A={
-about:"Om Laware is a B.Tech student in AI and Data Science at Sanjivani University (2025–2029). He builds web apps, DevOps pipelines and data science projects.",
-projects:"Quests:\n• YatriFlow – crowd-aware travel platform (SIH 2026)\n• Student Academic DevOps – Flask API with Docker, Jenkins, Kubernetes\n• Automotive Pricing Feature Engineering\n• Vehicle Sales Forecasting\n• Automotive EDA Analysis\n• Logistics Automation ML",
-skills:"Main: Python, SQL, JavaScript, TypeScript, React, Flask.\nGear: Git, Docker, Jenkins, Kubernetes, PostgreSQL, Supabase, pytest.\nLearning now: Java and C++.",
-experience:"• Web Developer Intern, RabTech Academy (Sep–Oct 2026), scored 92/100 (A+).\n• Automotive Data Science Analyst Intern, YuvaIntern.\n• SIH 2026 internal hackathon qualifier; presented SankatSetu AI at AI-EXTREME 2026.",
-contact:"Email: omlaware07@gmail.com\nLinkedIn: linkedin.com/in/om-laware-7862ba374\nGitHub: github.com/omlaware07-code",
-hi:"Hi! I’m Om’s assistant. Ask me about his projects, skills, experience or how to contact him.",
-none:"I don’t know that one yet. Try asking about projects, skills, experience or contact."
+about:"Om Laware is a B.Tech student in AI and Data Science at Sanjivani University (2025–2029). He builds web apps, data science projects and DevOps pipelines.",
+projects:"Highlights:\n• YatriFlow – crowd-aware travel platform (SIH 2026)\n• CampusBus – college bus tracking platform (live demo)\n• SankatSetu AI – disaster triage prototype (live demo)\n• Student Academic DevOps – Flask API with Docker, Jenkins, Kubernetes\n• Automotive pricing, EDA and sales forecasting projects\n• Logistics Automation ML\nSee the Projects section for links.",
+skills:"Languages: Python, SQL, Java, JavaScript, TypeScript.\nWeb and data: React, Flask, REST APIs, PostgreSQL, Supabase.\nDevOps: Git, Docker, Jenkins, Kubernetes, pytest.",
+experience:"• Web Developer Intern, RabTech Academy (Sep–Oct 2026), score 92/100 (A+).\n• Automotive Data Science Analyst Intern, YuvaIntern.\n• SIH 2026 internal hackathon qualifier; presented SankatSetu AI at AI-EXTREME 2026.",
+contact:"Email: omlaware07@gmail.com\nResume: use the Resume button at the top of this page.\nLinkedIn: linkedin.com/in/om-laware-7862ba374\nGitHub: github.com/omlaware07-code",
+education:"B.Tech in AI and Data Science, Sanjivani University (2025–2029). First-year CGPA 7.23/10, Class XII 75.55%, Class X 80.80%.",
+hi:"Hi! I can answer quick questions about Om’s projects, skills, experience and contact details.",
+none:"I don’t have an answer for that. Try asking about projects, skills, experience or contact."
 };
-var K=[["hi",/\b(hi|hello|hey|namaste)\b/],["contact",/contact|email|mail|reach|linkedin|hire/],["projects",/project|quest|built|build|work|code|github/],["skills",/skill|tech|stack|language|python|java|react|tool/],["experience",/experience|intern|job|achiev|hackathon|sih|award/],["about",/who|about|om\b|laware|study|college|student/]];
+var K=[["hi",/\b(hi|hello|hey|namaste)\b/],["contact",/contact|email|mail|reach|linkedin|hire/],["projects",/project|built|build|work|code|github/],["skills",/skill|tech|stack|language|python|java|react|tool/],["experience",/experience|intern|job|achiev|hackathon|sih|award/],["education",/education|cgpa|degree|university|marks|percent|school/],["about",/who|about|om\b|laware|study|college|student/]];
 function answer(t){t=t.toLowerCase();for(var i=0;i<K.length;i++){if(K[i][1].test(t))return A[K[i][0]]}return A.none}
 var log=document.getElementById("log"),chips=document.getElementById("chips"),box=document.getElementById("bot");
 function say(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
 function ask(t){say(t,"u");say(answer(t),"b")}
-["Who is Om?","Projects","Skills","Experience","Contact"].forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=function(){ask(l)};chips.appendChild(b)});
+["Who is Om?","Projects","Skills","Experience","Education","Contact"].forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=function(){ask(l)};chips.appendChild(b)});
 document.getElementById("bot-btn").onclick=function(){box.classList.toggle("open");if(!log.children.length)say(A.hi,"b")};
 document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("q");if(i.value.trim()){ask(i.value.trim());i.value=""}};
-var words=["AI & Data Science student","Web app builder","DevOps explorer","Teaching tech in simple words"],wi=0,ci=0,del=false,el=document.getElementById("type");
-function tick(){var w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);var s=del?35:70;if(!del&&ci===w.length){del=true;s=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;s=300}setTimeout(tick,s)}
-tick();
+
 document.getElementById("y").textContent=new Date().getFullYear();
+var rv=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});rv.forEach(function(n){io.observe(n)})}else{rv.forEach(function(n){n.classList.add("in")})}
 
 (function(){
 var cv=document.getElementById("bg"),cx=cv.getContext&&cv.getContext("2d");if(!cx)return;
-var W,H,P=[],m={x:-999,y:-999},still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var W,H,P=[],m={x:-999,y:-999},root=document.documentElement,still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 function size(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
- var n=Math.min(90,Math.round(W*H/17000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.4+.8,g:Math.random()<.18})}
-function draw(){cx.clearRect(0,0,W,H);
+ var n=Math.min(60,Math.round(W*H/24000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.2+.7})}
+function draw(){var rgb=(getComputedStyle(root).getPropertyValue("--rgb")||"61,220,151").trim();cx.clearRect(0,0,W,H);
  for(var i=0;i<P.length;i++){var a=P[i];
   if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
   for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-   if(d<16900){cx.strokeStyle="rgba(61,220,151,"+(.22*(1-d/16900))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+   if(d<14400){cx.strokeStyle="rgba("+rgb+","+(.2*(1-d/14400))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
   var mx=a.x-m.x,my=a.y-m.y,md=mx*mx+my*my;
-  if(md<30000){cx.strokeStyle="rgba(255,200,87,"+(.5*(1-md/30000))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}
-  cx.fillStyle=a.g?"rgba(255,200,87,.85)":"rgba(61,220,151,.8)";cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fill()}
+  if(md<26000){cx.strokeStyle="rgba("+rgb+","+(.45*(1-md/26000))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}
+  cx.fillStyle="rgba("+rgb+",.7)";cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fill()}
  if(!still)requestAnimationFrame(draw)}
 addEventListener("resize",size);
 addEventListener("mousemove",function(e){m.x=e.clientX;m.y=e.clientY});
