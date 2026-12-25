@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0f0e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%233ddc97'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2304130c'%3EO%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <style>
 :root{--bg:#0a0f0e;--surface:#111917;--line:#1f2d29;--text:#e9f0ed;--muted:#93a39d;--accent:#3ddc97;--ink:#04130c;--rgb:61,220,151;--glow:.10}
 @media (prefers-color-scheme:light){:root{--bg:#f7faf8;--surface:#ffffff;--line:#dfe8e3;--text:#0f1a16;--muted:#566860;--accent:#0f9f6a;--ink:#ffffff;--rgb:15,159,106;--glow:.07}}
@@ -92,6 +93,12 @@ footer{padding:30px 0 90px;text-align:center;color:var(--muted);border-top:1px s
 #bot input{flex:1;background:transparent;border:0;color:var(--text);padding:12px 14px;font-size:.9rem;outline:none}
 #bot form button{background:var(--accent);border:0;color:var(--ink);padding:0 16px;font-weight:700;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;align-items:center}
+.hero .facts{grid-column:1/-1}
+h1{font-size:clamp(2.2rem,5.2vw,3.5rem)}
+#h3{height:340px;position:relative}
+#h3 canvas{width:100%!important;height:100%!important;display:block}
+@media (max-width:860px){.hero{display:block}#h3{display:none}}
 </style>
 </head>
 <body>
@@ -104,12 +111,15 @@ footer{padding:30px 0 90px;text-align:center;color:var(--muted);border-top:1px s
 
 <main class="wrap">
 <div class="hero">
+<div class="hero-text">
 <h1>Hi, I’m <span>Om Laware</span>.<br>I build with data and code.</h1>
 <p class="lead">B.Tech student in AI and Data Science. I create web apps, data science projects and DevOps pipelines, and I enjoy explaining tech in simple words.</p>
 <a class="btn primary" href="#projects">View my projects</a>
 <a class="btn" href="Om-Laware-Resume.pdf" target="_blank" rel="noopener">Resume</a>
 <a class="btn" href="https://github.com/omlaware07-code">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/om-laware-7862ba374">LinkedIn</a>
+</div>
+<div id="h3" aria-hidden="true"></div>
 <div class="facts">
 <div class="fact"><b>B.Tech, AI and Data Science</b><small>Sanjivani University · 2025–2029</small></div>
 <div class="fact"><b>2 internships</b><small>Web development, data science</small></div>
@@ -260,6 +270,54 @@ addEventListener("resize",size);
 addEventListener("mousemove",function(e){m.x=e.clientX;m.y=e.clientY});
 addEventListener("touchmove",function(e){var t=e.touches[0];m.x=t.clientX;m.y=t.clientY},{passive:true});
 size();draw();
+})();
+
+(function(){
+function init(){
+ var box=document.getElementById("h3");
+ if(!box||!window.THREE||!window.WebGLRenderingContext)return;
+ if(getComputedStyle(box).display==="none")return;
+ var T=THREE,r;
+ try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+ r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ box.appendChild(r.domElement);
+ var sc=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.1,100);cam.position.z=6.4;
+ var g=new T.Group();sc.add(g);
+ function col(){var v=(getComputedStyle(document.documentElement).getPropertyValue("--rgb")||"61,220,151").split(",").map(Number);return new T.Color(v[0]/255,v[1]/255,v[2]/255)}
+ var c=col();
+ var outer=new T.Mesh(new T.IcosahedronGeometry(2,1),new T.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:.55}));
+ var inner=new T.Mesh(new T.IcosahedronGeometry(1.1,0),new T.MeshBasicMaterial({color:0xffc857,wireframe:true,transparent:true,opacity:.85}));
+ var n=220,pos=new Float32Array(n*3);
+ for(var i=0;i<n;i++){var u=Math.random()*2-1,a=Math.random()*6.283,sn=Math.sqrt(1-u*u),R=2.6+Math.random()*.6;pos[i*3]=R*sn*Math.cos(a);pos[i*3+1]=R*u;pos[i*3+2]=R*sn*Math.sin(a)}
+ var geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(pos,3));
+ var pts=new T.Points(geo,new T.PointsMaterial({color:c,size:.05,transparent:true,opacity:.9}));
+ g.add(outer);g.add(inner);g.add(pts);
+ function size(){var w=box.clientWidth||340,h=box.clientHeight||340;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size();addEventListener("resize",size);
+ var mx=0,my=0,vis=true;
+ addEventListener("mousemove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(box);
+ var mq=window.matchMedia&&matchMedia("(prefers-color-scheme:light)");
+ if(mq&&mq.addEventListener)mq.addEventListener("change",function(){var k=col();outer.material.color.set(k);pts.material.color.set(k)});
+ var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function loop(){
+  if(vis){
+   outer.rotation.y+=.004;outer.rotation.x+=.0015;
+   inner.rotation.y-=.008;inner.rotation.x+=.005;
+   pts.rotation.y+=.0018;
+   g.rotation.x+=(my*.6-g.rotation.x)*.05;
+   g.rotation.z+=(-mx*.3-g.rotation.z)*.05;
+   r.render(sc,cam)}
+  if(!still)requestAnimationFrame(loop)}
+ r.render(sc,cam);loop();
+}
+addEventListener("load",init);
+})();
+(function(){
+ if(!window.matchMedia||matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ var gr=document.getElementById("grid");if(!gr)return;
+ gr.addEventListener("mousemove",function(e){var c=e.target.closest(".card");if(!c)return;var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform="perspective(900px) rotateX("+(-y*8).toFixed(2)+"deg) rotateY("+(x*8).toFixed(2)+"deg) translateY(-4px)"});
+ gr.addEventListener("mouseout",function(e){var c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
 })();
 </script>
 </body>
