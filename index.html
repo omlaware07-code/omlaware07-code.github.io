@@ -184,7 +184,7 @@ h1{font-size:clamp(2.2rem,5.2vw,3.5rem)}
 
 <script>
 var USER="omlaware07-code";
-var HIDE=["omlaware07-code","omlaware07-code.github.io","git-hands-on","desktop-tutorial"];
+var HIDE=["omlaware07-code","omlaware07-code.github.io","git-hands-on","desktop-tutorial","accessibility-baseline-audit","mini-project-4","devops-pbl-lab","auto-code-website","-task-06-omstore-final","task-03-semantic-html","task-04-responsive-dashboard","task-05-dynamic-api-dashboard","python-project","python_project","python","sigma-web-development-course"];
 var F={
 "yatriflow":{t:"YatriFlow",d:"Crowd-aware travel platform that suggests calmer nearby destinations. Built for Smart India Hackathon 2026 with Team Rajmudra.",g:["React","TypeScript","Supabase","PostgreSQL"]},
 "student-academic-devops":{t:"Student Academic DevOps",d:"Academic management REST API with validation and tests, packaged with Docker, Jenkins and Kubernetes.",g:["Python","Flask","pytest","Docker","Jenkins"]},
@@ -219,7 +219,7 @@ function card(r){
 function render(list){grid.textContent="";list.forEach(function(r){grid.appendChild(card(r))})}
 function rank(r){var i=ORDER.indexOf(r.name.toLowerCase());return i<0?100:i}
 function pick(all){
- return all.filter(function(r){return !r.fork&&!r.archived&&HIDE.indexOf(r.name.toLowerCase())<0}).concat(EXTRA.filter(function(x){return !all.some(function(r){return r.name.toLowerCase()===x.name})}))
+ return all.filter(function(r){return !r.fork&&!r.archived&&HIDE.indexOf(r.name.toLowerCase())<0&&(F[r.name.toLowerCase()]||r.description||r.homepage)}).concat(EXTRA.filter(function(x){return !all.some(function(r){return r.name.toLowerCase()===x.name})}))
   .sort(function(a,b){return rank(a)-rank(b)||(b.pushed_at||"").localeCompare(a.pushed_at||"")})}
 var base="https://github.com/"+USER+"/";
 render(pick(["yatrifliow","student-academic-devops","automotive-pricing-feature-engineering","vehicle-sales-forecasting","automotive-eda-analysis","Logistics-Automation-ML"].map(function(n){return{name:n,html_url:base+n}})));
